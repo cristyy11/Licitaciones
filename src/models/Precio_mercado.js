@@ -5,24 +5,18 @@ const PrecioMercadoSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-  categoria:String,
-
-  precio_promedio_mercado:{    type: String,
+  categoria: {
+    type: String,
+    default: 'General'
+  },
+  precio_promedio_mercado: {
+    type: Number,
     required: true
   },
   unidad_medida: {
     type: String,
     required: true
-  },
-  fecha_actualizacion: {
-    type: String,
-    required: true,
-    timestamps:true
   }
-});
+}, { timestamps: true });
 
-module.exports = mongoose.model(
-  'PrecioMercado',
-  productoSchema,
-  'precioMercado'
-);
+module.exports = mongoose.model('PrecioMercado', PrecioMercadoSchema, 'precioMercado');

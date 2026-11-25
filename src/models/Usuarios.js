@@ -5,19 +5,24 @@ const usuarioSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-  precio: {
+  correo: {
+    type: String,
+    required: true,
+    unique: true
+  },
+  password: {
     type: String,
     required: true
   },
   rol: {
     type: String,
-    required: true
+    enum: ['usuario', 'administrador'],
+    default: 'usuario'
   },
-  tipo: String
-});
+  activo: {
+    type: Boolean,
+    default: true
+  }
+}, { timestamps: true });
 
-module.exports = mongoose.model(
-  'Usuario',
-  productoSchema,
-  'usuarios'
-);
+module.exports = mongoose.model('Usuario', usuarioSchema, 'usuarios');
