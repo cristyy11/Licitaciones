@@ -1,22 +1,37 @@
 {
-  "name": "Licitaciones",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "licitaciones-monitor-ciudadano",
+  "version": "2.0.0",
+  "description": "Monitor Ciudadano Jalisco: compara compras públicas contra precios reales de mercado (CETI Colomos · Desarrollo Web II · 5° P)",
+  "main": "src/Server.js",
   "scripts": {
+    "postinstall": "npm install --prefix client",
     "start": "node src/Server.js",
-    "dev": "nodemon src/Server.js"
+    "server": "nodemon src/Server.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently -n API,WEB -c magenta,cyan \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix client",
+    "seed": "node src/scripts/seed.js",
+    "migrar": "node src/scripts/migrar.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["transparencia", "licitaciones", "jalisco", "react", "express", "mongodb"],
+  "author": "Cristina Aldrete Plascencia, Dana Sofia Rodriguez Rivas, Luis Alejandro Puebla Aguilar",
   "license": "ISC",
   "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "csv-parse": "^7.0.3",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mongoose": "^9.13.1"
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "multer": "^2.5.0"
   },
   "devDependencies": {
+    "concurrently": "^10.0.7",
     "nodemon": "^3.1.14"
   }
 }

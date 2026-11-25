@@ -1,0 +1,23 @@
+[
+  {
+    "folio": "LPL-JSON-001/2026",
+    "titulo_licitacion": "Adquisición de laptop 15 pulgadas Core i5 para oficinas",
+    "dependencia": "Secretaría de la Hacienda Pública",
+    "descripcion_bienes": "Equipo de cómputo portátil",
+    "cantidad": 30,
+    "presupuesto_base": 450000,
+    "monto_adjudicado": 471000,
+    "estado": "Adjudicado",
+    "fecha_publicacion": "2026-09-20"
+  },
+  {
+    "folio": "LPL-JSON-002/2026",
+    "titulo_licitacion": "Servicio de limpieza de oficinas centrales",
+    "dependencia": "Secretaría de Administración",
+    "descripcion_bienes": "Servicio anual",
+    "presupuesto_base": 1200000,
+    "monto_adjudicado": 1690000,
+    "estado": "Adjudicado",
+    "fecha_publicacion": "2026-08-11"
+  }
+]
